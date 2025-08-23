@@ -109,7 +109,7 @@ export class ServiceMatricula extends API {
 export class Auth extends API {
   async login(data) {
     console.log(data);
-    let response = await fetch("http://localhost:3000/login", {
+    let response = await fetch("https://projetomorro.onrender.com/login", {
       headers: {
         "Content-Type": "application/json",
       },
