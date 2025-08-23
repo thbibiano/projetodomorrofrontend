@@ -4,13 +4,56 @@ import { ServiceAluno } from "../../service/api";
 import CadastroAluno from "./components/CadastroAluno";
 import { Table } from "../../components/Table";
 import { Content } from "../Home/style";
+import { InputField } from "../../components/Input";
+
+function slugify(value) {
+  return value
+    .toString()
+    .toLowerCase()
+    .replace(/[àÀáÁâÂãäÄÅåª]+/g, "a")
+    .replace(/[èÈéÉêÊëË]+/g, "e") // Special Characters #2
+    .replace(/[ìÌíÍîÎïÏ]+/g, "i") // Special Characters #3
+    .replace(/[òÒóÓôÔõÕöÖº]+/g, "o") // Special Characters #4
+    .replace(/[ùÙúÚûÛüÜ]+/g, "u") // Special Characters #5
+    .replace(/[ýÝÿŸ]+/g, "y") // Special Characters #6
+    .replace(/[ñÑ]+/g, "n") // Special Characters #7
+    .replace(/[çÇ]+/g, "c") // Special Characters #8
+    .replace(/[ß]+/g, "ss") // Special Characters #9
+    .replace(/[Ææ]+/g, "ae") // Special Characters #10
+    .replace(/[Øøœ]+/g, "oe") // Special Characters #11
+    .replace(/[%]+/g, "pct") // Special Characters #12
+    .replace(/\s+/g, "-") // Replace spaces with -
+    .replace(/[^\w\-]+/g, "") // Remove all non-word chars
+    .replace(/\-\-+/g, "-") // Replace multiple - with single -
+    .replace(/^-+/, "") // Trim - from start of text
+    .replace(/-+$/, ""); // Trim - from end of text
+}
+
 export default function Aluno() {
   const [data, setData] = useState([]);
+  const [filteredData, setFilteredData] = useState([]);
 
   const getAlunos = async () => {
     const api = new ServiceAluno();
     const data = await api.get();
     setData(data);
+    setFilteredData(data);
+  };
+
+  const filter = (e) => {
+    const value = slugify(e.target.value);
+
+    if (!value.length) {
+      setFilteredData(data);
+    }
+
+    const filtered = data.filter((item) => {
+      if (slugify(item.name).includes(value)) {
+        return item;
+      }
+    });
+
+    setFilteredData(filtered);
   };
 
   useEffect(() => {
@@ -59,7 +102,23 @@ export default function Aluno() {
           padding: "0",
         }}
       >
-        <Table data={data} columns={columns} />
+        <div
+          style={{
+            margin: "15px auto 20px",
+            display: "block",
+            width: "calc(100% - 30px)",
+          }}
+        >
+          <InputField
+            type="text"
+            name="search"
+            label="Buscar aluno"
+            id="Buscar aluno"
+            onChange={filter}
+          />
+        </div>
+
+        <Table data={filteredData} columns={columns} />
       </Content>
       <Content>
         <CadastroAluno initRefetch={getAlunos} />

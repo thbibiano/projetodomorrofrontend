@@ -42,12 +42,6 @@ export const Sidebar = function () {
               Cursos
             </Link>
           </li>
-          <li>
-            <Link to={"/matricula"}>
-              <AssignmentRoundedIcon />
-              Matricula
-            </Link>
-          </li>
         </Menu>
       </MenuBlock>
       <UserInfo>

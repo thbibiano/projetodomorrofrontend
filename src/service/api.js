@@ -1,5 +1,5 @@
 class API {
-  BASE_URL = "https://projetomorro.onrender.com/api";
+  BASE_URL = process.env.REACT_APP_API_URL + "/api";
   TOKEN_NAME = "Authorization";
 
   request = (url, config) => {
@@ -109,7 +109,7 @@ export class ServiceMatricula extends API {
 export class Auth extends API {
   async login(data) {
     console.log(data);
-    let response = await fetch("https://projetomorro.onrender.com/login", {
+    let response = await fetch(process.env.REACT_APP_API_URL + "/login", {
       headers: {
         "Content-Type": "application/json",
       },

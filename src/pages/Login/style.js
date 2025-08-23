@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const FullContainer = styled.main`
-  background: linear-gradient(to left top, #05070a, #0d1017);
+  background: var(--color-2);
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -18,6 +18,7 @@ export const Logo = styled.h1`
     display: block;
     width: 200px;
     margin: 0 auto 40px;
+    filter: brightness(0);
   }
 `;
 
@@ -26,7 +27,7 @@ export const FormContainer = styled.form`
   max-width: 500px;
   padding: 50px;
   border-radius: 10px;
-  background: #0d1016;
+  background: var(--color-1);
   fieldset + fieldset {
     margin-top: 20px;
   }
@@ -51,12 +52,12 @@ export const Cadastro = styled.div`
   text-align: center;
 
   h3 {
-    color: #fff;
+    color: var(--color-5);
     font-size: 15px;
   }
 
   a {
-    color: #fff;
+    color: var(--color-5);
     font-weight: 300;
     text-decoration: none;
   }
@@ -66,45 +67,5 @@ export const Cadastro = styled.div`
     a {
       display: block;
     }
-  }
-`;
-
-export const Footer = styled.footer`
-  width: 100%;
-
-  &:before {
-    content: "";
-    display: block;
-    height: 1px;
-    width: calc(100% - 50px);
-    max-width: 400px;
-    margin: 80px auto 20px auto;
-    background: repeating-linear-gradient(
-      to left,
-      transparent,
-      #fff,
-      transparent
-    );
-  }
-
-  & > div {
-    display: flex;
-    justify-content: center;
-  }
-
-  a + a {
-    margin-left: 10px;
-  }
-
-  svg {
-    font-size: 30px;
-    color: #fff;
-    text-decoration: none;
-    opacity: 0.5;
-    transition: 0.5s;
-  }
-
-  a:hover svg {
-    opacity: 1;
   }
 `;
