@@ -51,6 +51,8 @@ export default function Aluno() {
     setFilteredData(formatedData);
   };
 
+  const seeMore = (e) => {};
+
   const filter = (e) => {
     const value = slugify(e.target.value);
 
@@ -129,7 +131,7 @@ export default function Aluno() {
           />
         </div>
 
-        <Table data={filteredData} columns={columns} />
+        <Table data={filteredData} columns={columns} seeMore={seeMore} />
       </Content>
       <Content>
         <Button type="submit" style={{ width: "250px", fontSize: "14px" }}>
