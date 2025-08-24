@@ -1,13 +1,9 @@
 import { useState, useEffect } from "react";
-import { Heading1, Paragraph } from "../../../components/Typograph";
-import { InputField } from "../../../components/Input";
-import {
-  ServiceAluno,
-  ServiceCurso,
-  ServiceMatricula,
-} from "../../../service/api";
-import { Button } from "../../../components/Button";
-import { Content } from "../../Home/style";
+import { Heading1, Paragraph } from "../../components/Typograph";
+import { InputField } from "../../components/Input";
+import { ServiceAluno, ServiceCurso } from "../../service/api";
+import { Button } from "../../components/Button";
+import { Content } from "../Home/style";
 
 export const MASK_PHONE = (e) => {
   const input = e.target;
@@ -69,7 +65,7 @@ const formToJson = function (form) {
   );
 };
 
-export default function NewAluno() {
+export const StudentFormPage = function () {
   const service = new ServiceCurso();
   const [feedback, setFeedback] = useState("");
   const [courses, setCourses] = useState([]);
@@ -116,7 +112,7 @@ export default function NewAluno() {
 
   useEffect(() => {
     getCourses();
-  }, []);
+  });
 
   return (
     <div
@@ -134,7 +130,6 @@ export default function NewAluno() {
         style={{
           height: "100%",
           overflow: "auto",
-          height: "100%",
           flex: "unset",
         }}
       >
@@ -286,4 +281,4 @@ export default function NewAluno() {
       </Content>
     </div>
   );
-}
+};

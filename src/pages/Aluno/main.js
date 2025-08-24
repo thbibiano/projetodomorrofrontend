@@ -1,33 +1,33 @@
 import { useEffect, useState } from "react";
-import { Heading1 } from "../../../components/Typograph";
-import { ServiceAluno } from "../../../service/api";
-import { Table } from "../../../components/Table";
-import { Content } from "../../Home/style";
-import { InputField } from "../../../components/Input";
-import { Link, redirect, navi, Navigate, useNavigate } from "react-router-dom";
-import { Button } from "../../../components/Button";
+import { Heading1 } from "../../components/Typograph";
+import { ServiceAluno } from "../../service/api";
+import { Table } from "../../components/Table";
+import { Content } from "../Home/style";
+import { InputField } from "../../components/Input";
+import { Link, useNavigate } from "react-router-dom";
+import { Button } from "../../components/Button";
 
 function slugify(value) {
   return value
     .toString()
     .toLowerCase()
     .replace(/[àÀáÁâÂãäÄÅåª]+/g, "a")
-    .replace(/[èÈéÉêÊëË]+/g, "e") // Special Characters #2
-    .replace(/[ìÌíÍîÎïÏ]+/g, "i") // Special Characters #3
-    .replace(/[òÒóÓôÔõÕöÖº]+/g, "o") // Special Characters #4
-    .replace(/[ùÙúÚûÛüÜ]+/g, "u") // Special Characters #5
-    .replace(/[ýÝÿŸ]+/g, "y") // Special Characters #6
-    .replace(/[ñÑ]+/g, "n") // Special Characters #7
-    .replace(/[çÇ]+/g, "c") // Special Characters #8
-    .replace(/[ß]+/g, "ss") // Special Characters #9
-    .replace(/[Ææ]+/g, "ae") // Special Characters #10
-    .replace(/[Øøœ]+/g, "oe") // Special Characters #11
-    .replace(/[%]+/g, "pct") // Special Characters #12
-    .replace(/\s+/g, "-") // Replace spaces with -
-    .replace(/[^\w\-]+/g, "") // Remove all non-word chars
-    .replace(/\-\-+/g, "-") // Replace multiple - with single -
-    .replace(/^-+/, "") // Trim - from start of text
-    .replace(/-+$/, ""); // Trim - from end of text
+    .replace(/[èÈéÉêÊëË]+/g, "e")
+    .replace(/[ìÌíÍîÎïÏ]+/g, "i")
+    .replace(/[òÒóÓôÔõÕöÖº]+/g, "o")
+    .replace(/[ùÙúÚûÛüÜ]+/g, "u")
+    .replace(/[ýÝÿŸ]+/g, "y")
+    .replace(/[ñÑ]+/g, "n")
+    .replace(/[çÇ]+/g, "c")
+    .replace(/[ß]+/g, "ss")
+    .replace(/[Ææ]+/g, "ae")
+    .replace(/[Øøœ]+/g, "oe")
+    .replace(/[%]+/g, "pct")
+    .replace(/\s+/g, "-")
+    .replace(/[^\w]+/g, "")
+    .replace(/-+/g, "-")
+    .replace(/^-+/, "")
+    .replace(/-+$/, "");
 }
 
 const toMoney = function (e) {
@@ -37,7 +37,7 @@ const toMoney = function (e) {
   });
 };
 
-export default function Aluno() {
+export const StudentPage = function () {
   const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const navigate = useNavigate();
@@ -62,6 +62,7 @@ export default function Aluno() {
       if (slugify(item.name).includes(value)) {
         return item;
       }
+      return false;
     });
 
     setFilteredData(filtered);
@@ -119,7 +120,6 @@ export default function Aluno() {
         style={{
           height: "100%",
           overflow: "auto",
-          height: "100%",
           flex: "unset",
           padding: "0",
         }}
@@ -149,4 +149,4 @@ export default function Aluno() {
       </Content>
     </div>
   );
-}
+};

@@ -1,41 +1,9 @@
-import { useEffect, useState } from "react";
-import { Heading1, Paragraph } from "../../../components/Typograph";
-import { ServiceAluno } from "../../../service/api";
-import { Table } from "../../../components/Table";
-import { Content } from "../../Home/style";
-import { InputField } from "../../../components/Input";
-import {
-  Link,
-  redirect,
-  navi,
-  Navigate,
-  useNavigate,
-  useParams,
-} from "react-router-dom";
-import { Button } from "../../../components/Button";
-
-function slugify(value) {
-  return value
-    .toString()
-    .toLowerCase()
-    .replace(/[àÀáÁâÂãäÄÅåª]+/g, "a")
-    .replace(/[èÈéÉêÊëË]+/g, "e") // Special Characters #2
-    .replace(/[ìÌíÍîÎïÏ]+/g, "i") // Special Characters #3
-    .replace(/[òÒóÓôÔõÕöÖº]+/g, "o") // Special Characters #4
-    .replace(/[ùÙúÚûÛüÜ]+/g, "u") // Special Characters #5
-    .replace(/[ýÝÿŸ]+/g, "y") // Special Characters #6
-    .replace(/[ñÑ]+/g, "n") // Special Characters #7
-    .replace(/[çÇ]+/g, "c") // Special Characters #8
-    .replace(/[ß]+/g, "ss") // Special Characters #9
-    .replace(/[Ææ]+/g, "ae") // Special Characters #10
-    .replace(/[Øøœ]+/g, "oe") // Special Characters #11
-    .replace(/[%]+/g, "pct") // Special Characters #12
-    .replace(/\s+/g, "-") // Replace spaces with -
-    .replace(/[^\w\-]+/g, "") // Remove all non-word chars
-    .replace(/\-\-+/g, "-") // Replace multiple - with single -
-    .replace(/^-+/, "") // Trim - from start of text
-    .replace(/-+$/, ""); // Trim - from end of text
-}
+import { useCallback, useEffect, useState } from "react";
+import { Heading1, Paragraph } from "../../components/Typograph";
+import { ServiceAluno } from "../../service/api";
+import { Content } from "../Home/style";
+import { Link, useParams } from "react-router-dom";
+import { Button } from "../../components/Button";
 
 const toMoney = function (e) {
   return (parseInt(e).toFixed() * 0.01).toLocaleString("pt-br", {
@@ -44,19 +12,19 @@ const toMoney = function (e) {
   });
 };
 
-export default function Report() {
+export const StudentReport = function () {
   const { id } = useParams();
   const [data, setData] = useState({});
 
-  const getAluno = async () => {
+  const getAluno = useCallback(async () => {
     const api = new ServiceAluno();
     const data = await api.find(id);
     setData(data);
-  };
+  }, [id]);
 
   useEffect(() => {
     getAluno();
-  }, []);
+  }, [getAluno]);
 
   if (!data.student) {
     return <></>;
@@ -78,7 +46,6 @@ export default function Report() {
       </Content>
       <Content
         style={{
-          height: "100%",
           overflow: "auto",
           height: "100%",
           flex: "unset",
@@ -180,4 +147,4 @@ export default function Report() {
       </Content>
     </div>
   );
-}
+};
