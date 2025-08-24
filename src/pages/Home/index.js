@@ -4,6 +4,7 @@ import { Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "../../util/protectedRoute";
 import Aluno from "../Aluno/Main";
 import NewAluno from "../Aluno/New/add";
+import ReportAluno from "../Aluno/Report/report";
 import Curso from "../Curso";
 import Logo from "../../components/Sidebar/assets/logo.png";
 
@@ -41,6 +42,7 @@ export default function Home() {
               />
               <Route path="/alunos" Component={Aluno} />
               <Route path="/alunos/new" Component={NewAluno} />
+              <Route path="/alunos/:id" Component={ReportAluno} />
               <Route path="/cursos" Component={Curso} />
             </Route>
           </Routes>

@@ -13,9 +13,20 @@ export const Table = function ({ data, columns = [] }) {
       <tbody>
         {data.map((item) => (
           <tr key={item.cpf}>
-            {columns.map((column) => (
-              <td>{item[column.field]}</td>
-            ))}
+            {columns.map((column) => {
+              if (!column.action) {
+                return <td>{item[column.field]}</td>;
+              } else {
+                return (
+                  <button
+                    style={{ cursor: "pointer" }}
+                    onClick={() => column.action(item.id)}
+                  >
+                    {column.name}
+                  </button>
+                );
+              }
+            })}
           </tr>
         ))}
       </tbody>

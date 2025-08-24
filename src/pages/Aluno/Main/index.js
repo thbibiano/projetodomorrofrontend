@@ -4,7 +4,7 @@ import { ServiceAluno } from "../../../service/api";
 import { Table } from "../../../components/Table";
 import { Content } from "../../Home/style";
 import { InputField } from "../../../components/Input";
-import { Link } from "react-router-dom";
+import { Link, redirect, navi, Navigate, useNavigate } from "react-router-dom";
 import { Button } from "../../../components/Button";
 
 function slugify(value) {
@@ -40,7 +40,7 @@ const toMoney = function (e) {
 export default function Aluno() {
   const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
-
+  const navigate = useNavigate();
   const getAlunos = async () => {
     const api = new ServiceAluno();
     const data = await api.get();
@@ -50,8 +50,6 @@ export default function Aluno() {
     setData(formatedData);
     setFilteredData(formatedData);
   };
-
-  const seeMore = (e) => {};
 
   const filter = (e) => {
     const value = slugify(e.target.value);
@@ -73,6 +71,10 @@ export default function Aluno() {
     getAlunos();
   }, []);
 
+  const seeMore = (id) => {
+    navigate(`/alunos/${id}`);
+  };
+
   const columns = [
     {
       field: "name",
@@ -89,6 +91,13 @@ export default function Aluno() {
     {
       field: "family_income",
       headerName: "Renda",
+      flex: 0.5,
+      minWidth: 80,
+    },
+    {
+      action: seeMore,
+      headerName: "",
+      name: "Ver mais",
       flex: 0.5,
       minWidth: 80,
     },
@@ -131,7 +140,7 @@ export default function Aluno() {
           />
         </div>
 
-        <Table data={filteredData} columns={columns} seeMore={seeMore} />
+        <Table data={filteredData} columns={columns} />
       </Content>
       <Content>
         <Button type="submit" style={{ width: "250px", fontSize: "14px" }}>
