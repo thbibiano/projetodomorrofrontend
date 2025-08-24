@@ -5,7 +5,9 @@ import { ProtectedRoute } from "../../util/protectedRoute";
 import { StudentPage } from "../Aluno/main";
 import { StudentFormPage } from "../Aluno/add";
 import { StudentReport } from "../Aluno/report";
-import Curso from "../Curso";
+import { CoursePage } from "../Curso/main";
+import { CourseReport } from "../Curso/report";
+import { CourseFormPage } from "../Curso/add";
 import Logo from "../../components/Sidebar/assets/logo.png";
 
 export default function Home() {
@@ -44,7 +46,9 @@ export default function Home() {
               <Route path="/alunos" Component={StudentPage} />
               <Route path="/alunos/new" Component={StudentFormPage} />
               <Route path="/alunos/:id" Component={StudentReport} />
-              <Route path="/cursos" Component={Curso} />
+              <Route path="/cursos" Component={CoursePage} />
+              <Route path="/cursos/:id" Component={CourseReport} />
+              <Route path="/cursos/new" Component={CourseFormPage} />
             </Route>
           </Routes>
         </div>

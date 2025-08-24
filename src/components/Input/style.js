@@ -12,11 +12,13 @@ export const Input = styled.input`
   box-sizing: border-box;
   outline: none;
 
-  &.focused {
+  &.focused,
+  &:focus {
     border: 1px solid var(--color-4);
   }
 
-  &.focused ~ label {
+  &.focused ~ label,
+  &:focus ~ label {
     top: 0;
     font-size: 13px;
     color: var(--color-4);

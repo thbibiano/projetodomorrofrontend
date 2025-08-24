@@ -92,6 +92,14 @@ export class ServiceCurso extends API {
     response = await response.json();
     return response;
   }
+
+  async find(id) {
+    let response = await this.request(this.route + `/${id}`, {
+      headers: this.HEADERS,
+    });
+    response = await response.json();
+    return response;
+  }
 }
 
 export class ServiceMatricula extends API {

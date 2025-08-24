@@ -5,46 +5,13 @@ import CadastroCurso from "./components/CadastroCurso";
 import { Table } from "../../components/Table";
 import { Content } from "../Home/style";
 import { InputField } from "../../components/Input";
-
-const columns = [
-  {
-    field: "name",
-    headerName: "Nome",
-    minWidth: 150,
-  },
-  {
-    field: "teacher",
-    headerName: "Professor",
-    minWidth: 80,
-  },
-];
-
-function slugify(value) {
-  return value
-    .toString()
-    .toLowerCase()
-    .replace(/[àÀáÁâÂãäÄÅåª]+/g, "a")
-    .replace(/[èÈéÉêÊëË]+/g, "e") // Special Characters #2
-    .replace(/[ìÌíÍîÎïÏ]+/g, "i") // Special Characters #3
-    .replace(/[òÒóÓôÔõÕöÖº]+/g, "o") // Special Characters #4
-    .replace(/[ùÙúÚûÛüÜ]+/g, "u") // Special Characters #5
-    .replace(/[ýÝÿŸ]+/g, "y") // Special Characters #6
-    .replace(/[ñÑ]+/g, "n") // Special Characters #7
-    .replace(/[çÇ]+/g, "c") // Special Characters #8
-    .replace(/[ß]+/g, "ss") // Special Characters #9
-    .replace(/[Ææ]+/g, "ae") // Special Characters #10
-    .replace(/[Øøœ]+/g, "oe") // Special Characters #11
-    .replace(/[%]+/g, "pct") // Special Characters #12
-    .replace(/\s+/g, "-") // Replace spaces with -
-    .replace(/[^\w\-]+/g, "") // Remove all non-word chars
-    .replace(/\-\-+/g, "-") // Replace multiple - with single -
-    .replace(/^-+/, "") // Trim - from start of text
-    .replace(/-+$/, ""); // Trim - from end of text
-}
-
-export default function Curso() {
+import { slugify } from "../../util/slugify";
+import { Link, useNavigate } from "react-router-dom";
+import { Button } from "../../components/Button";
+export const CoursePage = function () {
   const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
+  const navigate = useNavigate();
 
   const filter = (e) => {
     const value = slugify(e.target.value);
@@ -57,6 +24,7 @@ export default function Curso() {
       if (slugify(item.name).includes(value)) {
         return item;
       }
+      return false;
     });
 
     setFilteredData(filtered);
@@ -72,6 +40,30 @@ export default function Curso() {
   useEffect(() => {
     getCursos();
   }, []);
+
+  const seeMore = (id) => {
+    navigate(`/cursos/${id}`);
+  };
+
+  const columns = [
+    {
+      field: "name",
+      headerName: "Nome",
+      minWidth: 150,
+    },
+    {
+      field: "teacher",
+      headerName: "Professor",
+      minWidth: 80,
+    },
+    {
+      action: seeMore,
+      headerName: "",
+      name: "Ver mais",
+      flex: 0.5,
+      minWidth: 80,
+    },
+  ];
 
   return (
     <div
@@ -89,7 +81,6 @@ export default function Curso() {
         style={{
           height: "100%",
           overflow: "auto",
-          height: "100%",
           flex: "unset",
           padding: "0",
         }}
@@ -113,8 +104,10 @@ export default function Curso() {
         <Table data={filteredData} columns={columns}></Table>
       </Content>
       <Content>
-        <CadastroCurso initRefetch={getCursos} />
+        <Button type="submit" style={{ width: "250px", fontSize: "14px" }}>
+          <Link to="/cursos/new">ADICIONAR NOVO</Link>
+        </Button>
       </Content>
     </div>
   );
-}
+};

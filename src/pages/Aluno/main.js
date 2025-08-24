@@ -6,29 +6,7 @@ import { Content } from "../Home/style";
 import { InputField } from "../../components/Input";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../../components/Button";
-
-function slugify(value) {
-  return value
-    .toString()
-    .toLowerCase()
-    .replace(/[àÀáÁâÂãäÄÅåª]+/g, "a")
-    .replace(/[èÈéÉêÊëË]+/g, "e")
-    .replace(/[ìÌíÍîÎïÏ]+/g, "i")
-    .replace(/[òÒóÓôÔõÕöÖº]+/g, "o")
-    .replace(/[ùÙúÚûÛüÜ]+/g, "u")
-    .replace(/[ýÝÿŸ]+/g, "y")
-    .replace(/[ñÑ]+/g, "n")
-    .replace(/[çÇ]+/g, "c")
-    .replace(/[ß]+/g, "ss")
-    .replace(/[Ææ]+/g, "ae")
-    .replace(/[Øøœ]+/g, "oe")
-    .replace(/[%]+/g, "pct")
-    .replace(/\s+/g, "-")
-    .replace(/[^\w]+/g, "")
-    .replace(/-+/g, "-")
-    .replace(/^-+/, "")
-    .replace(/-+$/, "");
-}
+import { slugify } from "../../util/slugify";
 
 const toMoney = function (e) {
   return (parseInt(e).toFixed() * 0.01).toLocaleString("pt-br", {
