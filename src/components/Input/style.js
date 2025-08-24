@@ -38,17 +38,4 @@ export const Label = styled.label`
 export const Fieldset = styled.fieldset`
   position: relative;
   width: 100%;
-
-  &[aria-disabled="false"] label {
-    top: 0;
-    font-size: 13px;
-    color: #fff;
-    opacity: 0.7;
-    background: #0e1017;
-  }
-  // #52bc52
-
-  &[aria-disabled="false"] input {
-    border: 1px solid #333b4d99;
-  }
 `;

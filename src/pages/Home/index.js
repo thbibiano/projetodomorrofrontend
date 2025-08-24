@@ -2,9 +2,9 @@ import { Dashboard } from "./style";
 import { Sidebar } from "../../components/Sidebar";
 import { Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "../../util/protectedRoute";
-import Aluno from "../Aluno";
+import Aluno from "../Aluno/Main";
+import NewAluno from "../Aluno/New/add";
 import Curso from "../Curso";
-import Matricula from "../Matricula";
 import Logo from "../../components/Sidebar/assets/logo.png";
 
 export default function Home() {
@@ -40,6 +40,7 @@ export default function Home() {
                 }}
               />
               <Route path="/alunos" Component={Aluno} />
+              <Route path="/alunos/new" Component={NewAluno} />
               <Route path="/cursos" Component={Curso} />
             </Route>
           </Routes>

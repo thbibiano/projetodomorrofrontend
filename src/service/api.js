@@ -52,6 +52,16 @@ export class ServiceAluno extends API {
     response = await response.json();
     return response;
   }
+
+  async register(studentId, courseArray) {
+    let response = await this.request(this.route + `/register/${studentId}`, {
+      headers: this.HEADERS,
+      method: "POST",
+      body: JSON.stringify({ courses: courseArray }),
+    });
+    response = await response.json();
+    return response;
+  }
 }
 
 export class ServiceCurso extends API {

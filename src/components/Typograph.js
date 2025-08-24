@@ -12,6 +12,6 @@ export const Heading1 = styled.h1`
 export const Paragraph = styled.p`
   margin: 0;
   font-size: 14px;
-  color: #fff;
+  color: var(--color-6);
   font-weight: 400;
 `;

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Heading1 } from "../../components/Typograph";
-import { ServiceAluno } from "../../service/api";
-import CadastroAluno from "./components/CadastroAluno";
-import { Table } from "../../components/Table";
-import { Content } from "../Home/style";
-import { InputField } from "../../components/Input";
+import { Heading1 } from "../../../components/Typograph";
+import { ServiceAluno } from "../../../service/api";
+import { Table } from "../../../components/Table";
+import { Content } from "../../Home/style";
+import { InputField } from "../../../components/Input";
+import { Link } from "react-router-dom";
+import { Button } from "../../../components/Button";
 
 function slugify(value) {
   return value
@@ -29,6 +30,13 @@ function slugify(value) {
     .replace(/-+$/, ""); // Trim - from end of text
 }
 
+const toMoney = function (e) {
+  return (parseInt(e).toFixed() * 0.01).toLocaleString("pt-br", {
+    style: "currency",
+    currency: "BRL",
+  });
+};
+
 export default function Aluno() {
   const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
@@ -36,8 +44,11 @@ export default function Aluno() {
   const getAlunos = async () => {
     const api = new ServiceAluno();
     const data = await api.get();
-    setData(data);
-    setFilteredData(data);
+    const formatedData = data.map((item) => {
+      return { ...item, family_income: toMoney(item.family_income) };
+    });
+    setData(formatedData);
+    setFilteredData(formatedData);
   };
 
   const filter = (e) => {
@@ -121,7 +132,9 @@ export default function Aluno() {
         <Table data={filteredData} columns={columns} />
       </Content>
       <Content>
-        <CadastroAluno initRefetch={getAlunos} />
+        <Button type="submit" style={{ width: "250px", fontSize: "14px" }}>
+          <Link to="/alunos/new">ADICIONAR NOVO</Link>
+        </Button>
       </Content>
     </div>
   );
