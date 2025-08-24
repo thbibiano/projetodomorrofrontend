@@ -259,12 +259,18 @@ export const StudentFormPage = function () {
               flexWrap: "wrap",
             }}
           >
-            {courses.map((item) => (
-              <label style={{ cursor: "pointer" }}>
-                <input type="checkbox" name={"course-" + item.id} />
-                {item.name}
-              </label>
-            ))}
+            {courses.map((item) => {
+              if (item.is_active) {
+                return (
+                  <label style={{ cursor: "pointer" }}>
+                    <input type="checkbox" name={"course-" + item.id} />
+                    {item.name}
+                  </label>
+                );
+              } else {
+                return <></>;
+              }
+            })}
           </div>
 
           <Button type="submit" style={{ width: "250px", fontSize: "14px" }}>
