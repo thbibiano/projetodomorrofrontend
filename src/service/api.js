@@ -70,6 +70,16 @@ export class ServiceAluno extends API {
     response = await response.json();
     return response;
   }
+
+  async update(id, student, coursesArray) {
+    let response = await this.request(this.route + `/update/${id}`, {
+      method: "POST",
+      headers: this.HEADERS,
+      body: JSON.stringify({ student, courses: coursesArray }),
+    });
+    response = await response.json();
+    return response;
+  }
 }
 
 export class ServiceCurso extends API {
@@ -96,6 +106,16 @@ export class ServiceCurso extends API {
   async find(id) {
     let response = await this.request(this.route + `/${id}`, {
       headers: this.HEADERS,
+    });
+    response = await response.json();
+    return response;
+  }
+
+  async update(id, course) {
+    let response = await this.request(this.route + `/update/${id}`, {
+      method: "POST",
+      headers: this.HEADERS,
+      body: JSON.stringify({ course }),
     });
     response = await response.json();
     return response;
@@ -134,7 +154,6 @@ export class ServiceMatricula extends API {
 
 export class Auth extends API {
   async login(data) {
-    console.log(data);
     let response = await fetch(process.env.REACT_APP_API_URL + "/login", {
       headers: {
         "Content-Type": "application/json",

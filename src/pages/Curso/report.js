@@ -103,9 +103,23 @@ export const CourseReport = function () {
           ))}
         </div>
       </Content>
-      <Content>
+      <Content style={{ display: "flex", gap: "20px" }}>
         <Button type="submit" style={{ width: "250px", fontSize: "14px" }}>
           <Link to="/alunos">VOLTAR</Link>
+        </Button>
+        <Button
+          style={{
+            width: "250px",
+            fontSize: "14px",
+            background: "var(--color-3)",
+          }}
+        >
+          <Link
+            style={{ color: "var(--color-4)" }}
+            to={`/cursos/atualizar/${id}`}
+          >
+            ATUALIZAR
+          </Link>
         </Button>
       </Content>
     </div>

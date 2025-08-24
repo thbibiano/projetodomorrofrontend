@@ -15,7 +15,7 @@ export const Table = function ({ data, columns = [] }) {
           <tr key={item.cpf}>
             {columns.map((column) => {
               if (!column.action) {
-                return <td>{item[column.field]}</td>;
+                return <td>{`${item[column.field]}`}</td>;
               } else {
                 return (
                   <button

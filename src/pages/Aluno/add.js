@@ -112,7 +112,7 @@ export const StudentFormPage = function () {
 
   useEffect(() => {
     getCourses();
-  });
+  }, []);
 
   return (
     <div

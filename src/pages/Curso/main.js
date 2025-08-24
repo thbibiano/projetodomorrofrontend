@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Heading1 } from "../../components/Typograph";
 import { ServiceCurso } from "../../service/api";
-import CadastroCurso from "./components/CadastroCurso";
 import { Table } from "../../components/Table";
 import { Content } from "../Home/style";
 import { InputField } from "../../components/Input";
 import { slugify } from "../../util/slugify";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../../components/Button";
+
 export const CoursePage = function () {
   const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
@@ -54,6 +54,11 @@ export const CoursePage = function () {
     {
       field: "teacher",
       headerName: "Professor",
+      minWidth: 80,
+    },
+    {
+      field: "is_active",
+      headerName: "Ativo ?",
       minWidth: 80,
     },
     {

@@ -148,7 +148,7 @@ export const CourseFormPage = function () {
             <InputField
               id="descricao"
               label="Descrição"
-              name="descricao"
+              name="description"
               type="text"
               required={true}
               style={{ gridColumn: "1 / 3" }}
