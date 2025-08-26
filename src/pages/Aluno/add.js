@@ -18,8 +18,8 @@ export const MASK_PHONE = (e) => {
 export const MASK_CEL_PHONE = (e) => {
   const input = e.target;
   let value = e.target.value;
-  input.setAttribute("minlength", 15);
-  input.setAttribute("maxlength", 15);
+  input.setAttribute("minlength", 16);
+  input.setAttribute("maxlength", 16);
   value = value.replace(/\D/g, ""); //Removaluee tudo o que não é dígito
   value = value.replace(/(\d{2})(\d{1})(\d{4})(\d{4})/, "($1) $2 $3-$4");
   return (input.value = value);

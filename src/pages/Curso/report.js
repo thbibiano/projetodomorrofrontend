@@ -22,6 +22,12 @@ export const CourseReport = function () {
     setData(data);
   };
 
+  const deleteCourse = async () => {
+    const api = new ServiceCurso();
+    const data = await api.delete(id);
+    console.log(data);
+  };
+
   useEffect(() => {
     getCourse();
   }, []);
@@ -120,6 +126,16 @@ export const CourseReport = function () {
           >
             ATUALIZAR
           </Link>
+        </Button>
+        <Button
+          style={{
+            width: "250px",
+            fontSize: "14px",
+            background: "var(--color-6)",
+          }}
+          onClick={deleteCourse}
+        >
+          DELETAR
         </Button>
       </Content>
     </div>
