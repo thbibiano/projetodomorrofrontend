@@ -21,8 +21,7 @@ export const MASK_CEL_PHONE = (e) => {
   input.setAttribute("minlength", 15);
   input.setAttribute("maxlength", 15);
   value = value.replace(/\D/g, ""); //Removaluee tudo o que não é dígito
-  value = value.replace(/^(\d\d)(\d)/g, "($1) $2"); //Coloca parênteses em valueolta dos dois primeiros dígitos
-  value = value.replace(/(\d{4})(\d)/, "$1-$2"); //Coloca hífen entre o quarto e o quinto dígitos
+  value = value.replace(/(\d{2})(\d{1})(\d{4})(\d{4})/, "($1) $2 $3-$4");
   return (input.value = value);
 };
 
