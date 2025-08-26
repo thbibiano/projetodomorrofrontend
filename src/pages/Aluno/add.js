@@ -15,6 +15,16 @@ export const MASK_PHONE = (e) => {
   value = value.replace(/(\d{4})(\d)/, "$1-$2"); //Coloca hífen entre o quarto e o quinto dígitos
   return (input.value = value);
 };
+export const MASK_CEL_PHONE = (e) => {
+  const input = e.target;
+  let value = e.target.value;
+  input.setAttribute("minlength", 15);
+  input.setAttribute("maxlength", 15);
+  value = value.replace(/\D/g, ""); //Removaluee tudo o que não é dígito
+  value = value.replace(/^(\d\d)(\d)/g, "($1) $2"); //Coloca parênteses em valueolta dos dois primeiros dígitos
+  value = value.replace(/(\d{4})(\d)/, "$1-$2"); //Coloca hífen entre o quarto e o quinto dígitos
+  return (input.value = value);
+};
 
 export const MASK_CPF = (e) => {
   const input = e.target;
@@ -175,7 +185,7 @@ export const StudentFormPage = function () {
               name="celphone"
               type="text"
               required={true}
-              onChange={MASK_PHONE}
+              onChange={MASK_CEL_PHONE}
             />
 
             <InputField
