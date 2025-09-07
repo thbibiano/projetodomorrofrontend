@@ -190,6 +190,22 @@ export class Auth extends API {
     return response;
   }
 
+  async forgotmypassword(data) {
+    let response = await fetch(
+      process.env.REACT_APP_API_URL + "/forgotmypassword",
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        method: "POST",
+        body: JSON.stringify(data),
+      }
+    );
+    response = await response.json();
+
+    return response;
+  }
+
   validateUser() {
     const token = this.getToken();
     if (!token) {

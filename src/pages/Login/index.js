@@ -10,6 +10,8 @@ import { Auth } from "../../service/api.js";
 import { Button } from "../../components/Button";
 import { Link } from "react-router-dom";
 import { InputField } from "../../components/Input/index.js";
+import { Paragraph } from "../../components/Typograph.js";
+import { Block } from "../Home/style.js";
 
 function Login() {
   const [data, setData] = useState({ username: "", password: "" });
@@ -63,6 +65,20 @@ function Login() {
         <Button type="submit" style={{ width: "100%", marginTop: "20px" }}>
           Acessar plataforma
         </Button>
+        <Paragraph>
+          <Link
+            to={"/forgotpassword"}
+            style={{
+              display: "block",
+              textAlign: "center",
+              color: "var(--color-5)",
+              marginTop: "15px",
+              textDecoration: "none",
+            }}
+          >
+            Esqueceu sua senha ?
+          </Link>
+        </Paragraph>
       </FormContainer>
     </FullContainer>
   );
