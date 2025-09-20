@@ -25,7 +25,7 @@ export const CourseReport = function () {
   const deleteCourse = async () => {
     const api = new ServiceCurso();
     const data = await api.delete(id);
-    console.log(data);
+    window.location.href = "/cursos";
   };
 
   useEffect(() => {

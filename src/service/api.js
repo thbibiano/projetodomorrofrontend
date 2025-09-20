@@ -80,6 +80,15 @@ export class ServiceAluno extends API {
     response = await response.json();
     return response;
   }
+
+  async delete(id) {
+    let response = await this.request(this.route + `/${id}`, {
+      method: "DELETE",
+      headers: this.HEADERS,
+    });
+    response = await response.json();
+    return response;
+  }
 }
 
 export class ServiceCurso extends API {

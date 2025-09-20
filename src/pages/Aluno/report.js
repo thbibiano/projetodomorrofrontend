@@ -22,6 +22,12 @@ export const StudentReport = function () {
     setData(data);
   }, [id]);
 
+  const deleteStudent = async () => {
+    const api = new ServiceAluno();
+    const data = await api.delete(id);
+    window.location.href = "/alunos";
+  };
+
   useEffect(() => {
     getAluno();
   }, [getAluno]);
@@ -157,6 +163,16 @@ export const StudentReport = function () {
           >
             ATUALIZAR
           </Link>
+        </Button>
+        <Button
+          style={{
+            width: "250px",
+            fontSize: "14px",
+            background: "var(--color-6)",
+          }}
+          onClick={deleteStudent}
+        >
+          DELETAR
         </Button>
       </Content>
     </div>
