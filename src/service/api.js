@@ -91,6 +91,71 @@ export class ServiceAluno extends API {
   }
 }
 
+export class ServiceFinanceiro extends API {
+  route = "/finance";
+
+  async getReport(id_financedate) {
+    let response = await this.request(this.route + "/" + id_financedate, {
+      headers: this.HEADERS,
+    });
+    response = await response.json();
+    return response;
+  }
+
+  async getDates() {
+    let response = await this.request(this.route + "/dates", {
+      headers: this.HEADERS,
+    });
+    response = await response.json();
+    return response;
+  }
+  async saveFinance(data) {
+    let response = await this.request(this.route, {
+      method: "POST",
+      headers: this.HEADERS,
+      body: JSON.stringify(data),
+    });
+    response = await response.json();
+    return response;
+  }
+
+  async register(studentId, courseArray) {
+    let response = await this.request(this.route + `/register/${studentId}`, {
+      headers: this.HEADERS,
+      method: "POST",
+      body: JSON.stringify({ courses: courseArray }),
+    });
+    response = await response.json();
+    return response;
+  }
+
+  async find(id) {
+    let response = await this.request(this.route + `/${id}`, {
+      headers: this.HEADERS,
+    });
+    response = await response.json();
+    return response;
+  }
+
+  async update(id, student, coursesArray) {
+    let response = await this.request(this.route + `/update/${id}`, {
+      method: "POST",
+      headers: this.HEADERS,
+      body: JSON.stringify({ student, courses: coursesArray }),
+    });
+    response = await response.json();
+    return response;
+  }
+
+  async delete(id) {
+    let response = await this.request(this.route + `/${id}`, {
+      method: "DELETE",
+      headers: this.HEADERS,
+    });
+    response = await response.json();
+    return response;
+  }
+}
 export class ServiceCurso extends API {
   route = "/course";
 
@@ -189,7 +254,7 @@ export class Auth extends API {
           token: response.token,
           email: response.user.email,
           nickname: response.user.nickname,
-        })
+        }),
       );
       window.location.href = "/";
     } else {
@@ -208,7 +273,7 @@ export class Auth extends API {
         },
         method: "POST",
         body: JSON.stringify(data),
-      }
+      },
     );
     response = await response.json();
 

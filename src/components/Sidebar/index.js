@@ -8,7 +8,7 @@ import AssignmentRoundedIcon from "@mui/icons-material/AssignmentRounded";
 
 export const Sidebar = function () {
   const name = JSON.parse(
-    window.localStorage.getItem("Authorization")
+    window.localStorage.getItem("Authorization"),
   ).nickname;
   const email = JSON.parse(window.localStorage.getItem("Authorization")).email;
   const firstLetter = name.charAt(0);
@@ -38,8 +38,14 @@ export const Sidebar = function () {
           </li>
           <li>
             <Link to={"/cursos"}>
-              <AnalyticsRoundedIcon />
+              <AssignmentRoundedIcon />
               Cursos
+            </Link>
+          </li>
+          <li>
+            <Link to={"/financeiro"}>
+              <AnalyticsRoundedIcon />
+              Financeiro
             </Link>
           </li>
         </Menu>

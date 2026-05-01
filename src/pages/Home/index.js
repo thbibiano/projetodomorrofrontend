@@ -9,6 +9,8 @@ import { StudentUpdate } from "../Aluno/update";
 import { CoursePage } from "../Curso/main";
 import { CourseReport } from "../Curso/report";
 import { CourseFormPage } from "../Curso/add";
+import { FinanceiroPage } from "../Financeiro/main";
+import { FinanceiroNew } from "../Financeiro/add";
 
 import Logo from "../../components/Sidebar/assets/logo.png";
 import { CourseUpdate } from "../Curso/update";
@@ -54,6 +56,8 @@ export default function Home() {
               <Route path="/cursos/:id" Component={CourseReport} />
               <Route path="/cursos/new" Component={CourseFormPage} />
               <Route path="/cursos/atualizar/:id" Component={CourseUpdate} />
+              <Route path="/financeiro" Component={FinanceiroPage} />
+              <Route path="/financeiro/new" Component={FinanceiroNew} />
             </Route>
           </Routes>
         </div>
