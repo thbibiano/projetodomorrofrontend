@@ -7,7 +7,7 @@ class API {
       ...config,
       headers: this.getHeaders(),
     }).then((r) => {
-      if (r.status == 401) {
+      if (r.status === 401) {
         window.location.href = "/login";
       }
       return r;

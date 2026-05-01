@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Heading1, Paragraph } from "../../components/Typograph";
 import { InputField } from "../../components/Input";
 import { ServiceAluno, ServiceCurso } from "../../service/api";
 import { Button } from "../../components/Button";
 import { Content } from "../Home/style";
-
+const service = new ServiceCurso();
 export const MASK_PHONE = (e) => {
   const input = e.target;
   let value = e.target.value;
@@ -70,19 +70,18 @@ const formToJson = function (form) {
   return Object.assign(
     ...Array.from(new FormData(form).entries(), ([x, y]) => ({
       [x]: y,
-    }))
+    })),
   );
 };
 
 export const StudentFormPage = function () {
-  const service = new ServiceCurso();
   const [feedback, setFeedback] = useState("");
   const [courses, setCourses] = useState([]);
 
-  const getCourses = async () => {
+  const getCourses = useCallback(async () => {
     const r = await service.get();
     setCourses(r);
-  };
+  }, [service]);
 
   const saveAluno = async (e) => {
     e.preventDefault();
@@ -121,7 +120,7 @@ export const StudentFormPage = function () {
 
   useEffect(() => {
     getCourses();
-  }, []);
+  }, [getCourses]);
 
   return (
     <div

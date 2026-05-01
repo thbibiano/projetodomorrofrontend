@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Heading1 } from "../../components/Typograph";
 import { ServiceFinanceiro } from "../../service/api";
 import { Content } from "../Home/style";
-import { slugify } from "../../util/slugify";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Button } from "../../components/Button";
 import { FinanceiroResume } from "./components/FinanceiroResumo";
 import { FinanceiroLista } from "./components/FinanceiroLista";
 import { FinanceiroMonthSelect } from "./components/FinanceiroMonthSelect";
+const api = new ServiceFinanceiro();
 
 let dateIdLocalStorage = null;
 
@@ -20,13 +20,11 @@ if (!!localStorage.getItem("refdate")) {
 export const FinanceiroPage = function () {
   const [data, setData] = useState({ dates: [], financeId: 0 });
   const [dashboard, setDashboard] = useState([]);
-  const navigate = useNavigate();
-  const api = new ServiceFinanceiro();
 
-  const mountDashbord = async (e) => {
+  const mountDashbord = useCallback(async () => {
     const response = await api.getReport(data.financeId);
     setDashboard(response);
-  };
+  }, [data.financeId]);
 
   const getFinanceData = async () => {
     const response = await api.getDates();
@@ -42,40 +40,11 @@ export const FinanceiroPage = function () {
 
   useEffect(() => {
     mountDashbord();
-  }, [data.financeId]);
+  }, [mountDashbord]);
 
   useEffect(() => {
     getFinanceData();
   }, []);
-
-  const seeMore = (id) => {
-    navigate(`/cursos/${id}`);
-  };
-
-  const columns = [
-    {
-      field: "name",
-      headerName: "Nome",
-      minWidth: 150,
-    },
-    {
-      field: "teacher",
-      headerName: "Professor",
-      minWidth: 80,
-    },
-    {
-      field: "is_active",
-      headerName: "Ativo ?",
-      minWidth: 80,
-    },
-    {
-      action: seeMore,
-      headerName: "",
-      name: "Ver mais",
-      flex: 0.5,
-      minWidth: 80,
-    },
-  ];
 
   return (
     <div

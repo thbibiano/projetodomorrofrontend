@@ -11,7 +11,6 @@ import { Button } from "../../components/Button";
 import { Link } from "react-router-dom";
 import { InputField } from "../../components/Input/index.js";
 import { Paragraph } from "../../components/Typograph.js";
-import { Block } from "../Home/style.js";
 
 function Login() {
   const [data, setData] = useState({ username: "", password: "" });
@@ -26,7 +25,7 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const r = await auth.login(data);
+    await auth.login(data);
   };
 
   return (
@@ -34,7 +33,7 @@ function Login() {
       <div className="gap"></div>
 
       <Logo>
-        <img src={logo} />
+        <img src={logo} alt="Logo" />
       </Logo>
 
       <PageDescription>Login / Cadastro</PageDescription>

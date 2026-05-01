@@ -8,7 +8,6 @@ import {
 import logo from "../../components/Sidebar/assets/logo.png";
 import { Auth } from "../../service/api.js";
 import { Button } from "../../components/Button";
-import { Link } from "react-router-dom";
 import { InputField } from "../../components/Input/index.js";
 
 function ForgotPassword() {
@@ -24,7 +23,7 @@ function ForgotPassword() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const r = await auth.forgotmypassword(data);
+    await auth.forgotmypassword(data);
     alert("Senha redefinida com sucesso");
     window.location.href = "/login";
   };
@@ -34,7 +33,7 @@ function ForgotPassword() {
       <div className="gap"></div>
 
       <Logo>
-        <img src={logo} />
+        <img src={logo} alt="Logo" />
       </Logo>
 
       <PageDescription>Redefinir senha</PageDescription>
