@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react";
-import { Heading1, Paragraph } from "../../components/Typograph";
+import React from "react";
+import { Heading1 } from "../../components/Typograph";
 import { InputField } from "../../components/Input";
 import { ServiceFinanceiro } from "../../service/api";
 import { Button } from "../../components/Button";
 import { Content } from "../Home/style";
 import { Select } from "./components/FinanceiroMonthSelect/style";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export const MASK_PHONE = (e) => {
   const input = e.target;
@@ -47,14 +47,14 @@ const formToJson = function (form) {
 
 export const FinanceiroNew = function () {
   const service = new ServiceFinanceiro();
-  const [feedback, setFeedback] = useState("");
-  const [courses, setCourses] = useState([]);
+  //const [feedback, setFeedback] = useState("");
+  const navigate = useNavigate();
 
   if (!localStorage.getItem("refdate")) {
     window.location.href("/financeiro");
   }
 
-  const { month, year, id } = JSON.parse(localStorage.getItem("refdate"));
+  const { month, year } = JSON.parse(localStorage.getItem("refdate"));
 
   const saveFinanceReport = async (e) => {
     e.preventDefault();
@@ -62,8 +62,9 @@ export const FinanceiroNew = function () {
     data.value = data.value.replace(/\D/g, "");
     data.month = month;
     data.year = year;
-    const response = await service.saveFinance(data);
-    setFeedback("Dado financeiro cadastrado com sucesso");
+    await service.saveFinance(data);
+    alert("Dado financeiro cadastrado com sucesso");
+    navigate("/financeiro");
   };
 
   return (
@@ -131,13 +132,13 @@ export const FinanceiroNew = function () {
             REGISTRAR
           </Button>
         </form>
-        <Paragraph
+        {/* <Paragraph
           style={{
             margin: "20px 0 40px",
           }}
         >
           {feedback}
-        </Paragraph>
+        </Paragraph> */}
       </Content>
     </div>
   );

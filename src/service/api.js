@@ -101,7 +101,6 @@ export class ServiceFinanceiro extends API {
     response = await response.json();
     return response;
   }
-
   async getDates() {
     let response = await this.request(this.route + "/dates", {
       headers: this.HEADERS,
@@ -118,12 +117,18 @@ export class ServiceFinanceiro extends API {
     response = await response.json();
     return response;
   }
-
   async saveDate(data) {
     let response = await this.request(this.route + "/dates", {
       method: "POST",
       headers: this.HEADERS,
       body: JSON.stringify(data),
+    });
+    response = await response.json();
+    return response;
+  }
+  async deleteFinance(id_financedate) {
+    let response = await this.request(this.route + "/" + id_financedate, {
+      method: "DELETE",
     });
     response = await response.json();
     return response;

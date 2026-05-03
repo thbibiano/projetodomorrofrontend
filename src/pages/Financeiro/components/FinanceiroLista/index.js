@@ -1,26 +1,33 @@
 import { Table } from "../../../../components/Table";
-import { Box, Container, Value } from "./style";
+import { Box, Container } from "./style";
 const toMoney = function (e) {
   return (parseInt(e).toFixed() * 0.01).toLocaleString("pt-br", {
     style: "currency",
     currency: "BRL",
   });
 };
-const columns = [
-  {
-    field: "name",
-    headerName: "Nome",
-    minWidth: 150,
-  },
-  {
-    field: "value",
-    headerName: "Valor",
-    format: toMoney,
-    minWidth: 150,
-  },
-];
 
-export const FinanceiroLista = function ({ dashboard }) {
+export const FinanceiroLista = function ({ dashboard, deleteFinance }) {
+  const columns = [
+    {
+      field: "name",
+      headerName: "Nome",
+      minWidth: 150,
+    },
+    {
+      field: "value",
+      headerName: "Valor",
+      format: toMoney,
+      minWidth: 150,
+    },
+    {
+      action: deleteFinance,
+      headerName: "",
+      name: "excluir",
+      minWidth: 80,
+    },
+  ];
+
   const separados = dashboard.reduce(
     (acc, item) => {
       if (item.is_donation) {

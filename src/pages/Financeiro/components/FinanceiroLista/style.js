@@ -4,7 +4,7 @@ export const Container = styled.div`
   padding: 20px;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
 `;

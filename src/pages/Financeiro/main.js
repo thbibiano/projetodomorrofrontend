@@ -34,6 +34,11 @@ export const FinanceiroPage = function () {
     });
   };
 
+  const deleteFinance = async (id) => {
+    await api.deleteFinance(id);
+    mountDashbord();
+  };
+
   const selectRefDate = async (id) => {
     setData({ ...data, financeId: id });
   };
@@ -72,7 +77,7 @@ export const FinanceiroPage = function () {
           financeId={data.financeId}
         />
         <FinanceiroResume dashboard={dashboard} />
-        <FinanceiroLista dashboard={dashboard} />
+        <FinanceiroLista dashboard={dashboard} deleteFinance={deleteFinance} />
       </Content>
       <Content>
         <Button type="submit" style={{ width: "250px", fontSize: "14px" }}>

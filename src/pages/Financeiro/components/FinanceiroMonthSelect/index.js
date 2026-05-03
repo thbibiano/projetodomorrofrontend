@@ -51,7 +51,7 @@ export const FinanceiroMonthSelect = function ({
               value={financeId}
               onChange={(e) => {
                 const selectedId = e.target.value;
-                const selectedDate = dates.find((d) => d.id == selectedId);
+                const selectedDate = dates.find((d) => d.id === selectedId);
                 setRefDateInLocalStorage(selectedDate);
               }}
             >
@@ -90,7 +90,6 @@ export const FinanceiroMonthSelect = function ({
                 name="year"
                 min="2000"
                 max={refDate.getFullYear()}
-                id="dateyear"
                 style={{ height: "40px" }}
                 required
               />
