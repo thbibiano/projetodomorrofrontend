@@ -62,7 +62,7 @@ const formToJson = function (form) {
   return Object.assign(
     ...Array.from(new FormData(form).entries(), ([x, y]) => ({
       [x]: y,
-    }))
+    })),
   );
 };
 
@@ -199,8 +199,7 @@ export const CourseUpdate = function () {
               id="init_hour"
               label="Hora de inicio"
               name="init_hour"
-              type="number"
-              maxlength="2"
+              type="time"
               required={true}
               defaultValue={data.course.init_hour}
               className="focused"
@@ -209,8 +208,7 @@ export const CourseUpdate = function () {
               id="end_hour"
               label="Hora de termino"
               name="end_hour"
-              type="number"
-              maxlength="2"
+              type="time"
               required={true}
               defaultValue={data.course.end_hour}
               className="focused"

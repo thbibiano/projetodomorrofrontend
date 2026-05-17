@@ -9,6 +9,8 @@ import logo from "../../components/Sidebar/assets/logo.png";
 import { Auth } from "../../service/api.js";
 import { Button } from "../../components/Button";
 import { InputField } from "../../components/Input/index.js";
+import { Link } from "react-router-dom";
+import { Paragraph } from "../../components/Typograph.js";
 
 function ForgotPassword() {
   const [data, setData] = useState({ username: "", password: "" });
@@ -36,9 +38,19 @@ function ForgotPassword() {
         <img src={logo} alt="Logo" />
       </Logo>
 
-      <PageDescription>Redefinir senha</PageDescription>
+      <PageDescription>Redefinir / Registar</PageDescription>
 
       <FormContainer onSubmit={handleSubmit}>
+        <InputField
+          id="text"
+          label="Nome"
+          type="text"
+          name="nickname"
+          required={true}
+          value={data.nickname}
+          onChange={handleInput}
+          empty={data.nickname === "" ? true : false}
+        />
         <InputField
           id="email"
           label="E-mail"
@@ -62,8 +74,23 @@ function ForgotPassword() {
         />
 
         <Button type="submit" style={{ width: "100%", marginTop: "20px" }}>
-          Redefinir senha
+          Redefinir
         </Button>
+
+        <Paragraph>
+          <Link
+            to="/login"
+            style={{
+              display: "block",
+              textAlign: "center",
+              color: "var(--color-5)",
+              marginTop: "15px",
+              textDecoration: "underline",
+            }}
+          >
+            voltar para o login
+          </Link>
+        </Paragraph>
       </FormContainer>
     </FullContainer>
   );

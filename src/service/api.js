@@ -2,16 +2,25 @@ class API {
   BASE_URL = process.env.REACT_APP_API_URL + "/api";
   TOKEN_NAME = "Authorization";
 
-  request = (url, config) => {
-    return fetch(this.BASE_URL + url, {
+  request = async (url, config) => {
+    const response = await fetch(this.BASE_URL + url, {
       ...config,
       headers: this.getHeaders(),
-    }).then((r) => {
-      if (r.status === 401) {
-        window.location.href = "/login";
-      }
-      return r;
     });
+
+    if (response.status == 500) {
+      alert("Ocorreu um erro no servidor, tente novamente mais tarde!");
+      return false;
+    }
+
+    if (response.status == 401) {
+      window.location.href = "/login";
+      return false;
+    }
+
+    if (response.status == 200) {
+      return await response.json();
+    }
   };
 
   getToken = () => {
@@ -39,7 +48,6 @@ export class ServiceAluno extends API {
 
   async get() {
     let response = await this.request(this.route, { headers: this.HEADERS });
-    response = await response.json();
     return response;
   }
 
@@ -49,7 +57,6 @@ export class ServiceAluno extends API {
       headers: this.HEADERS,
       body: JSON.stringify(data),
     });
-    response = await response.json();
     return response;
   }
 
@@ -59,7 +66,6 @@ export class ServiceAluno extends API {
       method: "POST",
       body: JSON.stringify({ courses: courseArray }),
     });
-    response = await response.json();
     return response;
   }
 
@@ -67,7 +73,6 @@ export class ServiceAluno extends API {
     let response = await this.request(this.route + `/${id}`, {
       headers: this.HEADERS,
     });
-    response = await response.json();
     return response;
   }
 
@@ -77,7 +82,6 @@ export class ServiceAluno extends API {
       headers: this.HEADERS,
       body: JSON.stringify({ student, courses: coursesArray }),
     });
-    response = await response.json();
     return response;
   }
 
@@ -86,7 +90,6 @@ export class ServiceAluno extends API {
       method: "DELETE",
       headers: this.HEADERS,
     });
-    response = await response.json();
     return response;
   }
 }
@@ -95,42 +98,31 @@ export class ServiceFinanceiro extends API {
   route = "/finance";
 
   async getReport(id_financedate) {
-    let response = await this.request(this.route + "/" + id_financedate, {
-      headers: this.HEADERS,
-    });
-    response = await response.json();
+    let response = await this.request(this.route + "/" + id_financedate);
     return response;
   }
   async getDates() {
-    let response = await this.request(this.route + "/dates", {
-      headers: this.HEADERS,
-    });
-    response = await response.json();
+    let response = await this.request(this.route + "/dates");
     return response;
   }
   async saveFinance(data) {
     let response = await this.request(this.route, {
       method: "POST",
-      headers: this.HEADERS,
       body: JSON.stringify(data),
     });
-    response = await response.json();
     return response;
   }
   async saveDate(data) {
     let response = await this.request(this.route + "/dates", {
       method: "POST",
-      headers: this.HEADERS,
       body: JSON.stringify(data),
     });
-    response = await response.json();
     return response;
   }
   async deleteFinance(id_financedate) {
     let response = await this.request(this.route + "/" + id_financedate, {
       method: "DELETE",
     });
-    response = await response.json();
     return response;
   }
 }
@@ -141,7 +133,6 @@ export class ServiceCurso extends API {
     let response = await this.request(this.route, {
       headers: this.HEADERS,
     });
-    response = await response.json();
     return response;
   }
 
@@ -151,7 +142,6 @@ export class ServiceCurso extends API {
       method: "POST",
       body: JSON.stringify(data),
     });
-    response = await response.json();
     return response;
   }
 
@@ -159,7 +149,6 @@ export class ServiceCurso extends API {
     let response = await this.request(this.route + `/${id}`, {
       headers: this.HEADERS,
     });
-    response = await response.json();
     return response;
   }
 
@@ -169,7 +158,6 @@ export class ServiceCurso extends API {
       headers: this.HEADERS,
       body: JSON.stringify({ course }),
     });
-    response = await response.json();
     return response;
   }
 
@@ -178,7 +166,6 @@ export class ServiceCurso extends API {
       method: "DELETE",
       headers: this.HEADERS,
     });
-    response = await response.json();
     return response;
   }
 }
@@ -190,7 +177,6 @@ export class ServiceMatricula extends API {
     let response = await this.request(this.route, {
       headers: this.HEADERS,
     });
-    response = await response.json();
     return response;
   }
 
@@ -198,7 +184,6 @@ export class ServiceMatricula extends API {
     let response = await this.request(this.route + `/${courseId}`, {
       headers: this.HEADERS,
     });
-    response = await response.json();
     return response;
   }
 
@@ -208,7 +193,6 @@ export class ServiceMatricula extends API {
       method: "POST",
       body: JSON.stringify({ students: studentsArray }),
     });
-    response = await response.json();
     return response;
   }
 }
@@ -223,6 +207,7 @@ export class Auth extends API {
       body: JSON.stringify(data),
     });
     response = await response.json();
+    console.log(response);
 
     if (response.token) {
       this.setToken(response.token);
@@ -236,7 +221,7 @@ export class Auth extends API {
       );
       window.location.href = "/";
     } else {
-      window.location.href = "/login";
+      alert("Usuário ou senha inválidos !");
     }
 
     return response;
@@ -253,7 +238,6 @@ export class Auth extends API {
         body: JSON.stringify(data),
       },
     );
-    response = await response.json();
 
     return response;
   }

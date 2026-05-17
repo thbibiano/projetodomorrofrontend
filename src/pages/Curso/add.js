@@ -61,13 +61,12 @@ const formToJson = function (form) {
   return Object.assign(
     ...Array.from(new FormData(form).entries(), ([x, y]) => ({
       [x]: y,
-    }))
+    })),
   );
 };
 
 export const CourseFormPage = function () {
   const service = new ServiceCurso();
-  const [feedback, setFeedback] = useState("");
   const [courses, setCourses] = useState([]);
 
   const getCourses = async () => {
@@ -78,15 +77,7 @@ export const CourseFormPage = function () {
   const savecurso = async (e) => {
     e.preventDefault();
     const data = formToJson(e.target);
-    const response = await service.post(data);
-
-    if (response.error) {
-      if (response.error.sqlMessage.includes("turno")) {
-        setFeedback("Não é possível cadastra curso com este turno");
-      }
-    } else {
-      setFeedback("curso cadastrado com sucesso");
-    }
+    await service.post(data);
   };
 
   useEffect(() => {
@@ -174,16 +165,14 @@ export const CourseFormPage = function () {
               id="init_hour"
               label="Hora de inicio"
               name="init_hour"
-              type="number"
-              maxlength="2"
+              type="time"
               required={true}
             />
             <InputField
               id="end_hour"
               label="Hora de termino"
               name="end_hour"
-              type="number"
-              maxlength="2"
+              type="time"
               required={true}
             />
 
@@ -201,13 +190,6 @@ export const CourseFormPage = function () {
             Cadastrar curso
           </Button>
         </form>
-        <Paragraph
-          style={{
-            margin: "20px 0 40px",
-          }}
-        >
-          {feedback}
-        </Paragraph>
       </Content>
     </div>
   );

@@ -11,27 +11,31 @@ const api = new ServiceFinanceiro();
 
 let dateIdLocalStorage = null;
 
-if (!!localStorage.getItem("refdate")) {
+const localStorageRefDate = localStorage.getItem("refdate");
+if (!!localStorageRefDate && localStorageRefDate != "undefined") {
   const refDate = JSON.parse(localStorage.getItem("refdate"));
   dateIdLocalStorage = refDate.id;
 }
 
-// const [dateId, setDateId] = useState(dateIdLocalStorage);
 export const FinanceiroPage = function () {
   const [data, setData] = useState({ dates: [], financeId: 0 });
   const [dashboard, setDashboard] = useState([]);
 
   const mountDashbord = useCallback(async () => {
     const response = await api.getReport(data.financeId);
-    setDashboard(response);
+    if (response) {
+      setDashboard(response);
+    }
   }, [data.financeId]);
 
   const getFinanceData = async () => {
     const response = await api.getDates();
-    setData({
-      dates: response,
-      financeId: dateIdLocalStorage || response[0].id,
-    });
+    if (response) {
+      setData({
+        dates: response,
+        financeId: dateIdLocalStorage || response[0].id,
+      });
+    }
   };
 
   const deleteFinance = async (id) => {
