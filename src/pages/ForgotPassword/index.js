@@ -25,9 +25,11 @@ function ForgotPassword() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await auth.forgotmypassword(data);
-    alert("Senha redefinida com sucesso");
-    window.location.href = "/login";
+    const response = await auth.forgotmypassword(data);
+    if (response) {
+      alert("Senha redefinida com sucesso");
+      window.location.href = "/login";
+    }
   };
 
   return (

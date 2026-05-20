@@ -239,6 +239,10 @@ export class Auth extends API {
       },
     );
 
+    if (response.status != 200) {
+      alert("Usuário não encontrado");
+      return false;
+    }
     return response;
   }
 
