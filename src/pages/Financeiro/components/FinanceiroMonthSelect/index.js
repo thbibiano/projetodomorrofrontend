@@ -14,6 +14,7 @@ const formToJson = function (form) {
 };
 
 export const FinanceiroMonthSelect = function ({
+  setData,
   dates,
   selectRefDate,
   financeId,
@@ -28,7 +29,7 @@ export const FinanceiroMonthSelect = function ({
 
   const setRefDateInLocalStorage = (date) => {
     localStorage.setItem("refdate", JSON.stringify(date));
-    // setDateId(date.id);
+    console.log(date.id, "oq chegou aqui ?");
     selectRefDate(date.id);
   };
 
@@ -36,7 +37,6 @@ export const FinanceiroMonthSelect = function ({
     e.preventDefault();
     const data = formToJson(e.target);
     const response = await api.saveDate(data);
-    selectRefDate(response.id);
     setRefDateInLocalStorage(response);
     setActive(false);
   };

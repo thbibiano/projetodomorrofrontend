@@ -13,7 +13,7 @@ import { Link } from "react-router-dom";
 import { Paragraph } from "../../components/Typograph.js";
 
 function ForgotPassword() {
-  const [data, setData] = useState({ username: "", password: "" });
+  const [data, setData] = useState({ password: "" });
   const auth = new Auth();
 
   const handleInput = (e) => {
@@ -38,19 +38,9 @@ function ForgotPassword() {
         <img src={logo} alt="Logo" />
       </Logo>
 
-      <PageDescription>Redefinir / Registar</PageDescription>
+      <PageDescription>Redefinir</PageDescription>
 
       <FormContainer onSubmit={handleSubmit}>
-        <InputField
-          id="text"
-          label="Nome"
-          type="text"
-          name="nickname"
-          required={true}
-          value={data.nickname}
-          onChange={handleInput}
-          empty={data.nickname === "" ? true : false}
-        />
         <InputField
           id="email"
           label="E-mail"

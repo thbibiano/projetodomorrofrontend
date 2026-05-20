@@ -28,12 +28,13 @@ export const FinanceiroPage = function () {
     }
   }, [data.financeId]);
 
-  const getFinanceData = async () => {
+  const getFinanceData = async (id) => {
     const response = await api.getDates();
-    if (response) {
+    if (response && response.length) {
+      const index = response.findIndex((item) => item.id == id);
       setData({
         dates: response,
-        financeId: dateIdLocalStorage || response[0].id,
+        financeId: index > 0 ? response[index ?? 0].id : dateIdLocalStorage,
       });
     }
   };
@@ -44,7 +45,7 @@ export const FinanceiroPage = function () {
   };
 
   const selectRefDate = async (id) => {
-    setData({ ...data, financeId: id });
+    await getFinanceData(id);
   };
 
   useEffect(() => {
@@ -76,6 +77,7 @@ export const FinanceiroPage = function () {
         }}
       >
         <FinanceiroMonthSelect
+          setData={setData}
           dates={data.dates}
           selectRefDate={selectRefDate}
           financeId={data.financeId}

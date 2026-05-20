@@ -7,9 +7,6 @@ import PeopleRoundedIcon from "@mui/icons-material/PeopleRounded";
 import AssignmentRoundedIcon from "@mui/icons-material/AssignmentRounded";
 
 export const Sidebar = function () {
-  const name = JSON.parse(
-    window.localStorage.getItem("Authorization"),
-  ).nickname;
   const email = JSON.parse(window.localStorage.getItem("Authorization")).email;
   const firstLetter = name.charAt(0);
 
@@ -53,7 +50,7 @@ export const Sidebar = function () {
       <UserInfo>
         <i>{firstLetter}</i>
         <div>
-          <p>{name}</p>
+          <p>Administrador</p>
           <small>{email}</small>
           <button onClick={logout}>Sair</button>
         </div>
