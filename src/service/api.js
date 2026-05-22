@@ -216,7 +216,6 @@ export class Auth extends API {
       body: JSON.stringify(data),
     });
     response = await response.json();
-    console.log(response);
 
     if (response.token) {
       this.setToken(response.token);
