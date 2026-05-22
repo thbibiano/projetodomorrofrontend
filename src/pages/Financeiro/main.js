@@ -12,7 +12,11 @@ const api = new ServiceFinanceiro();
 let dateIdLocalStorage = null;
 
 const localStorageRefDate = localStorage.getItem("refdate");
-if (!!localStorageRefDate && localStorageRefDate != "undefined") {
+if (
+  !!localStorageRefDate &&
+  localStorageRefDate != "undefined" &&
+  localStorageRefDate != "null"
+) {
   const refDate = JSON.parse(localStorage.getItem("refdate"));
   dateIdLocalStorage = refDate.id;
 }
@@ -22,7 +26,7 @@ export const FinanceiroPage = function () {
   const [dashboard, setDashboard] = useState([]);
 
   const mountDashbord = useCallback(async () => {
-    const response = await api.getReport(data.financeId);
+    const response = await api.getReport(data.financeId ?? 0);
     if (response) {
       setDashboard(response);
     }
@@ -32,6 +36,12 @@ export const FinanceiroPage = function () {
     const response = await api.getDates();
     if (response && response.length) {
       const index = response.findIndex((item) => item.id == id);
+      if (!dateIdLocalStorage) {
+        localStorage.setItem(
+          "refdate",
+          JSON.stringify(response[response.length - 1]),
+        );
+      }
       setData({
         dates: response,
         financeId: index > 0 ? response[index ?? 0].id : dateIdLocalStorage,

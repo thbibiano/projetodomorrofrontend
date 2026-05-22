@@ -29,7 +29,6 @@ export const FinanceiroMonthSelect = function ({
 
   const setRefDateInLocalStorage = (date) => {
     localStorage.setItem("refdate", JSON.stringify(date));
-    console.log(date.id, "oq chegou aqui ?");
     selectRefDate(date.id);
   };
 
@@ -51,7 +50,7 @@ export const FinanceiroMonthSelect = function ({
               value={financeId}
               onChange={(e) => {
                 const selectedId = e.target.value;
-                const selectedDate = dates.find((d) => d.id === selectedId);
+                const selectedDate = dates.find((d) => d.id == selectedId);
                 setRefDateInLocalStorage(selectedDate);
               }}
             >
