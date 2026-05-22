@@ -8,6 +8,12 @@ class API {
       headers: this.getHeaders(),
     });
 
+    if (response.status == 400) {
+      const r = await response.json();
+      alert(r.error);
+      return false;
+    }
+
     if (response.status == 500) {
       alert("Ocorreu um erro no servidor, tente novamente mais tarde!");
       return false;
@@ -61,6 +67,9 @@ export class ServiceAluno extends API {
   }
 
   async register(studentId, courseArray) {
+    if (!courseArray.length) {
+      return;
+    }
     let response = await this.request(this.route + `/register/${studentId}`, {
       headers: this.HEADERS,
       method: "POST",

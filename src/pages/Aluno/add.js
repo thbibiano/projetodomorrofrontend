@@ -75,7 +75,6 @@ const formToJson = function (form) {
 };
 
 export const StudentFormPage = function () {
-  const [feedback, setFeedback] = useState("");
   const [courses, setCourses] = useState([]);
 
   const getCourses = useCallback(async () => {
@@ -93,9 +92,7 @@ export const StudentFormPage = function () {
     coursesArray = coursesArray.map((item) => item.split("-")[1]);
 
     if (!coursesArray.length) {
-      setFeedback("O aluno precisa estar cadastrado em um curso");
-    } else {
-      setFeedback("");
+      return alert("O aluno precisa estar cadastrado em um curso");
     }
 
     const payload = {
@@ -285,13 +282,6 @@ export const StudentFormPage = function () {
             Cadastrar aluno
           </Button>
         </form>
-        <Paragraph
-          style={{
-            margin: "20px 0 40px",
-          }}
-        >
-          {feedback}
-        </Paragraph>
       </Content>
     </div>
   );

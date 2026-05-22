@@ -77,7 +77,10 @@ export const CourseFormPage = function () {
   const savecurso = async (e) => {
     e.preventDefault();
     const data = formToJson(e.target);
-    await service.post(data);
+    const response = await service.post(data);
+    if (response) {
+      alert("Aluno cadastrado com sucesso");
+    }
   };
 
   useEffect(() => {
