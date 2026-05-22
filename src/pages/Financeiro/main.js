@@ -26,7 +26,7 @@ export const FinanceiroPage = function () {
   const [dashboard, setDashboard] = useState([]);
 
   const mountDashbord = useCallback(async () => {
-    const response = await api.getReport(data.financeId ?? 0);
+    const response = await api.getReport(data.financeId);
     if (response) {
       setDashboard(response);
     }
